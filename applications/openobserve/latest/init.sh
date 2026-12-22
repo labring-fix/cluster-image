@@ -48,6 +48,8 @@ enterprise:
 image:
   oss:
     repository: openobserve/openobserve
+reportserver:
+  enabled: false
 EOF
 }
 
