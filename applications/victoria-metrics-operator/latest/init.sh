@@ -45,7 +45,7 @@ download_chart() {
 
     helm repo add "${HELM_REPO_NAME}" "${HELM_REPO_URL}" --force-update 1>/dev/null
 
-    ALL_VERSIONS=$(helm search repo --versions --regexp "\v"${HELM_REPO_NAME}/${HELM_CHART_NAME}"\v" | awk '{print $3}' | grep -v VERSION)
+    ALL_VERSIONS=$(helm search repo --versions --regexp "\v"${HELM_REPO_NAME}/${HELM_CHART_NAME}"\v" | awk '{print $3}' | grep -v VERSION | sed 's/^v//')
     if ! echo "${ALL_VERSIONS}" | grep -qw "${APP_VERSION}"; then
         echo "Error: Exit, the provided version ${VERSION} does not exist in helm repo"
         exit 1
