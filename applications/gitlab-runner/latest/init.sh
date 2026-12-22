@@ -26,5 +26,7 @@ sed -i "/^[[:space:]]*$match_line/a \\
 mkdir -p images/shim
 echo "registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-latest" > images/shim/gitlab-images.txt
 
-ubuntu_image=$(cat ${values_file_path} | grep "image = .*ubuntu:" | cut -d'"' -f2)
-echo "docker.io/library/$ubuntu_image" >> images/shim/gitlab-images.txt
+ubuntu_image=$(cat ${values_file_path} | grep "image = .*ubuntu:" | cut -d'"' -f2 || true)
+if [ -n "$ubuntu_image" ]; then
+  echo "docker.io/library/$ubuntu_image" >> images/shim/gitlab-images.txt
+fi

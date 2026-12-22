@@ -42,6 +42,8 @@ download_chart() {
     helm pull "${HELM_REPO_NAME}"/"${HELM_CHART_NAME}" --version="${HELM_CHART_VERSION}" -d charts --untar
   cat >charts/opentelemetry-collector.values.yaml<<EOF
 mode: "daemonset"
+image:
+  repository: otel/opentelemetry-collector-contrib
 EOF
 }
 

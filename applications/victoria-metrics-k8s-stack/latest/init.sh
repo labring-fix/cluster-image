@@ -46,25 +46,19 @@ download_chart() {
 }
 
 generate_image() {
-    values_file="charts/victoria-metrics-k8s-stack/values.yaml"
-    alertmanager_version=$(yq .alertmanager.spec.image.tag $values_file)
-    vmagent_version=$(yq .vmagent.spec.image.tag $values_file)
-    vmalert_version=$(yq .vmalert.spec.image.tag $values_file)
-    victoria_metrics_version=$vmalert_version
     operator_version=$(yq .appVersion charts/victoria-metrics-k8s-stack/charts/victoria-metrics-operator/Chart.yaml)
 
     wget -qO- https://github.com/VictoriaMetrics/operator/archive/refs/tags/${operator_version}.tar.gz | tar -zx
     config_file="operator-${operator_version#v}/internal/config/config.go"
-    configmap_reload_version=$(cat $config_file | grep jimmidyson/configmap-reload | head -n1 | cut -d'"' -f2  | awk -F: '{print $2}')
-    prometheus_config_reloader_version=$(cat $config_file |grep quay.io/prometheus-operator/prometheus-config-reloader | head -n1 | cut -d'"' -f2  | awk -F: '{print $2}')
+    metrics_version=$(grep '"VM_METRICS_VERSION":' $config_file | cut -d'"' -f4)
+    alertmanager_version=$(grep '"VM_ALERTMANAGER_VERSION":' $config_file | cut -d'"' -f4)
     rm -rf operator-${operator_version#v}
 
     echo "docker.io/prom/alertmanager:${alertmanager_version}" > images/shim/images.txt
-    echo "docker.io/victoriametrics/vmagent:${vmagent_version}" >> images/shim/images.txt
-    echo "docker.io/victoriametrics/vmalert:${vmalert_version}" >> images/shim/images.txt
-    echo "docker.io/victoriametrics/victoria-metrics:${victoria_metrics_version}" >> images/shim/images.txt
-    echo "docker.io/jimmidyson/configmap-reload:${configmap_reload_version}" >> images/shim/images.txt
-    echo "quay.io/prometheus-operator/prometheus-config-reloader:${prometheus_config_reloader_version}" >> images/shim/images.txt
+    echo "docker.io/victoriametrics/vmagent:${metrics_version}" >> images/shim/images.txt
+    echo "docker.io/victoriametrics/vmalert:${metrics_version}" >> images/shim/images.txt
+    echo "docker.io/victoriametrics/victoria-metrics:${metrics_version}" >> images/shim/images.txt
+    echo "docker.io/victoriametrics/operator:config-reloader-${operator_version}" >> images/shim/images.txt
 }
 
 main() {

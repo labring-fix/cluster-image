@@ -44,13 +44,8 @@ download_chart() {
 
 
     # Generate image list
-    helm template charts/pulsar/ --set components.pulsar_manager=true | grep image: | awk '{print $2}' | cut -d '"' -f2 | sort -u > ${IMAGES_DIR}/images.txt
+    helm template charts/pulsar/ | grep -E 'image: .+' | awk '{print $2}' | cut -d '"' -f2 | sort -u > ${IMAGES_DIR}/images.txt
 
-    kube_prometheus_stack_values_file="charts/pulsar/charts/kube-prometheus-stack/values.yaml"
-    prometheusConfigReloader_image_repository=$(yq .prometheusOperator.prometheusConfigReloader.image.repository ${kube_prometheus_stack_values_file})
-    prometheusConfigReloader_image_tag=$(yq .prometheusOperator.prometheusConfigReloader.image.tag ${kube_prometheus_stack_values_file})
-    prometheusConfigReloader_image="${prometheusConfigReloader_image_repository}:${prometheusConfigReloader_image_tag}"
-    echo "${prometheusConfigReloader_image}" >> ${IMAGES_DIR}/images.txt
 }
 
 download_manifests (){

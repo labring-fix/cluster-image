@@ -40,7 +40,7 @@ function init(){
   fi
   cat >charts/openobserve.values.yaml<<EOF
 minio:
-  enabled: true
+  enabled: false
 zplane:
   enabled: true
 EOF

@@ -26,6 +26,11 @@ function init(){
   rm -rf charts && mkdir -p charts
   chart_version=$(helm search repo --versions --regexp "\v"${repo_name}"\v" |grep ${VERSION#v} | awk '{print $2}' | sort -rn | head -n1)
   helm pull ${repo_name} --version=${chart_version} -d charts --untar
+  cat >charts/sonarqube.values.yaml<<EOF
+monitoringPasscode: "changeit"
+community:
+  enabled: true
+EOF
 }
 
 version_check

@@ -49,6 +49,14 @@ download_chart() {
     yq e -i '.global.edition="ce"' ${values_file_path}
     yq e -i '.gitlab-runner.install=false' ${values_file_path}
     yq eval '. += {"certmanager-issuer": {"email": "email@example.com"}}' -i ${values_file_path}
+    # chart v10+ requires external object storage / redis / postgresql config to render
+    yq e -i '.registry.storage.secret="registry-storage"' ${values_file_path}
+    for t in artifacts lfs uploads packages; do
+      yq e -i ".global.appConfig.${t}.connection.secret=\"object-storage\" | .global.appConfig.${t}.connection.key=\"connection\"" ${values_file_path}
+    done
+    yq e -i '.global.redis.host="redis.example.com"' ${values_file_path}
+    yq e -i '.global.psql.host="postgres.example.com"' ${values_file_path}
+    yq e -i '.global.psql.password.secret="gitlab-postgres"' ${values_file_path}
 
     match_line="\[runners.kubernetes\]"
     insert_line="helper_image = \"registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-latest\""
@@ -58,8 +66,10 @@ download_chart() {
     mkdir -p images/shim
     echo "registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-latest" > images/shim/gitlab-images.txt
 
-    ubuntu_image=$(cat ${values_file_path} | grep "image = .*ubuntu:" | cut -d'"' -f2)
-    echo "docker.io/library/$ubuntu_image" >> images/shim/gitlab-images.txt
+    ubuntu_image=$(cat ${values_file_path} | grep "image = .*ubuntu:" | cut -d'"' -f2 || true)
+    if [ -n "$ubuntu_image" ]; then
+      echo "docker.io/library/$ubuntu_image" >> images/shim/gitlab-images.txt
+    fi
 }
 
 main() {
