@@ -43,6 +43,13 @@ download_chart() {
     # Find CHART VERSION through APP VERSION
     HELM_CHART_VERSION=$(helm search repo --versions --regexp "\v"${HELM_REPO_NAME}/${HELM_CHART_NAME}"\v" | grep "${APP_VERSION}" | awk '{print $2}' | sort -rn | head -n1)
     helm pull "${HELM_REPO_NAME}/${HELM_CHART_NAME}" --version="${HELM_CHART_VERSION}" -d "${CHARTS_DIR}" --untar
+    cat >"${CHARTS_DIR}/victoria-metrics-k8s-stack.values.yaml"<<EOF
+victoria-metrics-operator:
+  crds:
+    cleanup:
+      image:
+        tag: v1.34.0
+EOF
 }
 
 generate_image() {

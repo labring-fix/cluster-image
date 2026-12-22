@@ -66,24 +66,19 @@ download_examples() {
 }
 
 generate_images() {
-    local operator_image="docker.io/victoriametrics/operator:${VERSION}"
-    victoriametrics_version=$(docker run --rm --entrypoint="" ${operator_image} /usr/local/bin/manager --printDefaults | grep VM_VMSINGLEDEFAULT_VERSION | awk '{print $3}')
-
     config_file="operator-${APP_VERSION}/internal/config/config.go"
-    jimmidyson_configmap_reload_version=$(cat ${config_file} | grep jimmidyson/configmap-reload | cut -d '"' -f 2 | sort -u | awk -F: '{print $2}')
-    alertmanager_version=$(cat ${config_file} | grep AlertManagerVersion | cut -d '"' -f 2)
-    prometheus_config_reloader_verson=$(cat ${config_file} | grep quay.io/prometheus-operator/prometheus-config-reloader | cut -d '"' -f 2  | sort -u | awk -F: '{print $2}')
+    metrics_version=$(grep '"VM_METRICS_VERSION":' ${config_file} | cut -d'"' -f4)
+    alertmanager_version=$(grep '"VM_ALERTMANAGER_VERSION":' ${config_file} | cut -d'"' -f4)
 
     cat >${IMAGES_DIR}/images.txt<<EOF
-docker.io/victoriametrics/vminsert:${victoriametrics_version}-cluster
-docker.io/victoriametrics/vmselect:${victoriametrics_version}-cluster
-docker.io/victoriametrics/vmstorage:${victoriametrics_version}-cluster
-docker.io/victoriametrics/vmagent:${victoriametrics_version}
-docker.io/victoriametrics/vmalert:${victoriametrics_version}
-docker.io/victoriametrics/vmauth:${victoriametrics_version}
-docker.io/jimmidyson/configmap-reload:${jimmidyson_configmap_reload_version}
+docker.io/victoriametrics/vminsert:${metrics_version}-cluster
+docker.io/victoriametrics/vmselect:${metrics_version}-cluster
+docker.io/victoriametrics/vmstorage:${metrics_version}-cluster
+docker.io/victoriametrics/vmagent:${metrics_version}
+docker.io/victoriametrics/vmalert:${metrics_version}
+docker.io/victoriametrics/vmauth:${metrics_version}
+docker.io/victoriametrics/operator:config-reloader-${VERSION}
 docker.io/prom/alertmanager:${alertmanager_version}
-quay.io/prometheus-operator/prometheus-config-reloader:${prometheus_config_reloader_verson}
 EOF
     rm -rf operator-${APP_VERSION}
 }

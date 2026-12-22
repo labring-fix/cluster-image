@@ -43,6 +43,15 @@ download_chart() {
     helm pull "${HELM_REPO_NAME}"/"${HELM_CHART_NAME}" --version="${HELM_CHART_VERSION}" -d charts --untar
 
 
+    cat >charts/pulsar.values.yaml<<EOF
+victoria-metrics-k8s-stack:
+  victoria-metrics-operator:
+    crds:
+      cleanup:
+        image:
+          tag: v1.34.0
+EOF
+
     # Generate image list
     helm template charts/pulsar/ | grep -E 'image: .+' | awk '{print $2}' | cut -d '"' -f2 | sort -u > ${IMAGES_DIR}/images.txt
 

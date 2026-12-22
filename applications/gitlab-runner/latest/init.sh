@@ -19,12 +19,13 @@ helm pull ${repo_name} --version=${chart_version} -d charts --untar
 
 values_file_path="charts/gitlab-runner/values.yaml"
 match_line="\[runners\.kubernetes\]"
-insert_line="helper_image = \"registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-latest\""
+helper_arch=$([ "$ARCH" = "arm64" ] && echo arm64 || echo x86_64)
+insert_line="helper_image = \"registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:${helper_arch}-latest\""
 sed -i "/^[[:space:]]*$match_line/a \\
         $insert_line" "${values_file_path}"
 
 mkdir -p images/shim
-echo "registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-latest" > images/shim/gitlab-images.txt
+echo "registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:${helper_arch}-latest" > images/shim/gitlab-images.txt
 
 ubuntu_image=$(cat ${values_file_path} | grep "image = .*ubuntu:" | cut -d'"' -f2 || true)
 if [ -n "$ubuntu_image" ]; then

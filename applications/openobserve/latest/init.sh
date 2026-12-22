@@ -43,6 +43,8 @@ minio:
   enabled: false
 zplane:
   enabled: true
+enterprise:
+  enabled: false
 EOF
 }
 

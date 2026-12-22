@@ -59,12 +59,13 @@ download_chart() {
     yq e -i '.global.psql.password.secret="gitlab-postgres"' ${values_file_path}
 
     match_line="\[runners.kubernetes\]"
-    insert_line="helper_image = \"registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-latest\""
+    helper_arch=$([ "$ARCH" = "arm64" ] && echo arm64 || echo x86_64)
+    insert_line="helper_image = \"registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:${helper_arch}-latest\""
     sed -i "/$match_line/a \\
             $insert_line" "${values_file_path}"
 
     mkdir -p images/shim
-    echo "registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-latest" > images/shim/gitlab-images.txt
+    echo "registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:${helper_arch}-latest" > images/shim/gitlab-images.txt
 
     ubuntu_image=$(cat ${values_file_path} | grep "image = .*ubuntu:" | cut -d'"' -f2 || true)
     if [ -n "$ubuntu_image" ]; then
