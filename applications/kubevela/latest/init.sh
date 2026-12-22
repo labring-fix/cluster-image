@@ -50,7 +50,7 @@ function init(){
   rm -rf catalog
 
 
-  helm template chart/vela-core/ |grep "image: oamdev" | awk -F": " '{print "docker.io/"$2}' | sort -u > images/shim/velaImages
+  helm template chart/vela-core/ |grep "image: oamdev" | awk -F": " '{print "docker.io/"$2}' | sed 's/@sha256:[a-f0-9]*//' | sort -u > images/shim/velaImages
   VELAUX_VERSION=$(cat manifests/velaux/metadata.yaml  | grep version | cut -d " " -f2)
   cat <<EOF >>"images/shim/velaImages"
 docker.io/oamdev/velaux:${VELAUX_VERSION}

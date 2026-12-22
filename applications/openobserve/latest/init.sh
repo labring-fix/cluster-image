@@ -45,6 +45,9 @@ zplane:
   enabled: true
 enterprise:
   enabled: false
+image:
+  oss:
+    repository: openobserve/openobserve
 EOF
 }
 

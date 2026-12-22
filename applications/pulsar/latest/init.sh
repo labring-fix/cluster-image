@@ -43,6 +43,8 @@ download_chart() {
     helm pull "${HELM_REPO_NAME}"/"${HELM_CHART_NAME}" --version="${HELM_CHART_VERSION}" -d charts --untar
 
 
+    yq e -i '.victoria-metrics-operator.crds.cleanup.image.tag="v1.34.0"' charts/pulsar/charts/victoria-metrics-k8s-stack/values.yaml
+
     cat >charts/pulsar.values.yaml<<EOF
 victoria-metrics-k8s-stack:
   victoria-metrics-operator:
