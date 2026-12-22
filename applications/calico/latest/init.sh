@@ -32,10 +32,13 @@ cd charts && {
     tigeraOperator_version=$tigeraOperator_default
   fi
   tigeraOperator=$tigeraOperator_version yq '.tigeraOperator.version=strenv(tigeraOperator)' --inplace "$NAME/values.yaml"
-  for file in common calico; do
-    wget -qO- "https://github.com/tigera/operator/raw/$tigeraOperator_version/pkg/components/$file.go" | grep -B1 Image: | sed "s/version.VERSION/\"$tigeraOperator_version\"/g" |
-      awk -F\" '/[IV]+/{str[NR]=$(NF-1);if(str[NR]!~/v[0-9.]+/)if(str[NR]~/calico\/.+/){printf("docker.io/%s:%s\n",$(NF-1),str[NR-1])}else{printf("quay.io/%s:%s\n",$(NF-1),str[NR-1])}}'
-  done |
+  # tigera/operator v1.44+ 定义组件时 Image 只写裸名、Registry 留空，
+  # 实际镜像为 quay.io/calico/<image>:<version>，operator 为 quay.io/tigera/operator。
+  {
+    wget -qO- "https://github.com/tigera/operator/raw/$tigeraOperator_version/pkg/components/calico.go" |
+      awk -F\" '/Version:/{ver=$(NF-1)} /Image:/{printf("quay.io/calico/%s:%s\n",$(NF-1),ver)}'
+    echo "quay.io/tigera/operator:$tigeraOperator_version"
+  } |
     grep -v windows |
     grep -v fips |
     sort >"$NAME/Images"
