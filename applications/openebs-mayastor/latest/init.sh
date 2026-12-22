@@ -14,7 +14,8 @@ rm -rf charts opt && mkdir -p {charts,opt}
 helm repo add ${chart_name} ${repo_url} --force-update
 helm pull ${repo_name} --version=${VERSION#v} -d charts --untar
 
-wget -q https://github.com/openebs/mayastor-control-plane/releases/download/${VERSION}/kubectl-mayastor-x86_64-linux-musl.zip
-unzip kubectl-mayastor-x86_64-linux-musl.zip -d opt/
+kubectl_arch=$([ "$ARCH" = "arm64" ] && echo aarch64 || echo x86_64)
+wget -q https://github.com/openebs/mayastor-control-plane/releases/download/${VERSION}/kubectl-mayastor-${kubectl_arch}-linux-musl.tar.gz
+tar -xzf kubectl-mayastor-${kubectl_arch}-linux-musl.tar.gz -C opt/
 chmod +x opt/kubectl-mayastor
-rm -rf kubectl-mayastor-x86_64-linux-musl.zip
+rm -rf kubectl-mayastor-${kubectl_arch}-linux-musl.tar.gz

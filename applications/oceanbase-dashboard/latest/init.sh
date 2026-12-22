@@ -88,7 +88,7 @@ download_chart() {
 }
 
 download_manifests() {
-    wget -qP manifests/ https://raw.githubusercontent.com/oceanbase/ob-operator/${VERSION#v}_release/example/quickstart/obcluster.yaml
+    wget -qP manifests/ https://raw.githubusercontent.com/oceanbase/ob-operator/master/example/quickstart/obcluster.yaml
     sed -i "s#namespace: default#namespace: oceanbase#g" manifests/obcluster.yaml
     cat >manifests/root-password-secret.yaml<<EOF
 ---

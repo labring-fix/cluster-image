@@ -24,10 +24,10 @@ app_versions=$(helm search repo --versions --regexp "\v${repo_name}\v" | awk '{p
 if [[ $VERSION = "latest" ]]; then
   helm pull ${repo_name} --untar -d charts/
 # Check whether the versions in issue comments match app_versions
-elif [[ $app_versions != *$app_version* ]]; then
+elif [[ $app_versions != *$app_version* ]] && ! helm search repo --versions --regexp "\v${repo_name}\v" | awk '{print $2}' | grep -qx "$app_version"; then
   echo "Only support app_versions: $app_versions"
   exit 1
 else
-  chart_version=`helm search repo --versions --regexp "\v${repo_name}\v" |grep ${app_version} | awk '{print $2}' | sort -rn | head -n1`
+  chart_version=$(helm search repo --versions --regexp "\v${repo_name}\v" | awk -v v="$app_version" '$2==v || $3==v {print $2}' | sort -rV | head -n1)
   helm pull ${repo_name} --version=${chart_version} --untar -d charts/
 fi
