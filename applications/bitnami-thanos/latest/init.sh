@@ -54,6 +54,8 @@ download_chart() {
     # Find CHART VERSION through APP VERSION
     HELM_CHART_VERSION=$(helm search repo --versions --regexp "\v"${HELM_REPO_NAME}/${HELM_CHART_NAME}"\v" | grep "${APP_VERSION}" | awk '{print $2}' | sort -rn | head -n1)
     helm pull "${HELM_REPO_NAME}"/"${HELM_CHART_NAME}" --version="${HELM_CHART_VERSION}" -d charts --untar
+    # bitnami images removed from Docker Hub; use official bitnamilegacy archive
+    find charts -name values.yaml -exec sed -i 's#repository: bitnami/#repository: bitnamilegacy/#g; s#repository: docker.io/bitnami/#repository: bitnamilegacy/#g' {} +
 
     cat >charts/thanos.values.yaml<<EOF
 receive:

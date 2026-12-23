@@ -27,6 +27,8 @@ function init(){
   rm -rf charts && mkdir -p charts
   chart_version=$(helm search repo --versions --regexp "\v"${repo_name}"\v" |grep ${VERSION#v} | awk '{print $2}' | sort -rn | head -n1)
   helm pull ${repo_name} --version=${chart_version} -d charts --untar
+  # bitnami images removed from Docker Hub; use official bitnamilegacy archive
+  find charts -name values.yaml -exec sed -i 's#repository: bitnami/#repository: bitnamilegacy/#g; s#repository: docker.io/bitnami/#repository: bitnamilegacy/#g' {} +
 }
 
 version_check

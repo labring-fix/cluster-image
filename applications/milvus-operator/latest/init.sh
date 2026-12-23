@@ -58,20 +58,18 @@ download_manifests() {
 
 generate_images() {
     makefile="milvus-operator-${APP_VERSION}/Makefile"
-    milvus_version=$(cat $makefile | grep "docker pull milvusdb/milvus:" | awk -F: '{print $2}')
-    pulsar_version=$(cat $makefile | grep "docker pull -q apachepulsar/pulsar:" | awk -F: '{print $2}')
-    kafka_version=$(cat $makefile | grep "docker pull -q bitnami/kafka:" | awk -F: '{print $2}')
+    milvus_version=$(sed -n 's/.*DefaultMilvusVersion = "\([^"]*\)".*/\1/p' "milvus-operator-${APP_VERSION}/pkg/config/config.go")
+    kafka_version=$(cat $makefile | grep "docker pull -q bitnamilegacy/kafka:" | awk -F: '{print $2}')
     etcd_version=$(cat $makefile | grep "docker pull -q milvusdb/etcd:" | awk -F: '{print $2}')
-    minio_version=$(cat $makefile | grep "docker pull -q minio/minio:" | awk -F: '{print $2}')
-    pymilvus_version=$(cat $makefile | grep "docker pull -q haorenfsa/pymilvus:" | awk -F: '{print $2}')
+    silo_image=$(grep "^SILO_IMAGE" $makefile | awk '{print $3}')
+    pymilvus_version=$(cat $makefile | grep "docker pull -q bitnamilegacy/pymilvus:" | awk -F: '{print $2}')
 
     cat>images/shim/images.txt<<EOF
 docker.io/milvusdb/milvus:${milvus_version}
-docker.io/apachepulsar/pulsar:${pulsar_version}
-docker.io/bitnami/kafka:${kafka_version}
+docker.io/bitnamilegacy/kafka:${kafka_version}
 docker.io/milvusdb/etcd:${etcd_version}
-docker.io/minio/minio:${minio_version}
-docker.io/haorenfsa/pymilvus:${pymilvus_version}
+docker.io/${silo_image}
+docker.io/bitnamilegacy/pymilvus:${pymilvus_version}
 EOF
     rm -rf "milvus-operator-${APP_VERSION}"
 }

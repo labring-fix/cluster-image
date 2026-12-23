@@ -85,6 +85,8 @@ download_chart() {
 
     # Pull Helm chart
     helm pull "${HELM_REPO_NAME}" --version="${HELM_CHART_VERSION}" -d charts --untar
+    # bitnami images removed from Docker Hub; use official bitnamilegacy archive
+    find charts -name values.yaml -exec sed -i 's#repository: bitnami/#repository: bitnamilegacy/#g; s#repository: docker.io/bitnami/#repository: bitnamilegacy/#g' {} +
 }
 
 local_build() {
