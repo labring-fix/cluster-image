@@ -6,10 +6,6 @@ export readonly ARCH=${1:-amd64}
 export readonly NAME=${2:-$(basename "${PWD%/*}")}
 export readonly VERSION=${3:-$(basename "$PWD")}
 
-repo_url="https://kubernetes-charts.banzaicloud.com"
-repo_name="banzaicloud-stable/kafka-operator"
-chart_name="banzaicloud-stable"
-
 function check_command() {
   if ! command -v "$1" >/dev/null 2>&1; then
     echo "$1 is required, exiting the script"
@@ -17,33 +13,20 @@ function check_command() {
   fi
 }
 
-function check_version(){
-  rm -rf charts
-  helm repo add ${chart_name} ${repo_url} --force-update 1>/dev/null
-
-  # Check version number exists
-  all_versions=$(helm search repo --versions --regexp "\v"${repo_name}"\v" | awk '{print $3}' | grep -v VERSION)
-  if ! echo "$all_versions" | grep -qw "${VERSION}"; then
-    echo "Error: Exit, the provided version ${VERSION} does not exist in helm repo, get available version with: helm search repo ${repo_name} --versions"
-    exit 1
-  fi
-}
-
 function init(){
-  # Find the chart version through the app version
-  chart_version=$(helm search repo --versions --regexp "\v"${repo_name}"\v" |grep ${VERSION} | awk '{print $2}' | sort -rn | head -n1)
-
-  # Pull helm charts to local
-  helm pull ${repo_name} --version=${chart_version} -d charts --untar
-  if [ $? -eq 0 ]; then
-    echo "init success, next run sealos build"
-  fi
+  # banzaicloud chart repo is gone and the project is archived;
+  # take the chart from the official release source tarball
+  rm -rf charts && mkdir -p charts
+  wget -qO- https://github.com/banzaicloud/koperator/archive/refs/tags/${VERSION}.tar.gz | tar -zx koperator-${VERSION#v}/charts/kafka-operator
+  mv koperator-${VERSION#v}/charts/kafka-operator charts/kafka-operator
+  rm -rf koperator-${VERSION#v}
+  echo "init success, next run sealos build"
 
   cat >charts/koperator.values.yaml <<EOF
 prometheusMetrics:
   enabled: true
 EOF
-  mkdir crds
+  mkdir -p crds
   wget -q -O crds/kafka-operator.crds.yaml https://github.com/banzaicloud/koperator/releases/download/${VERSION}/kafka-operator.crds.yaml
 }
 
@@ -53,7 +36,6 @@ function main() {
     exit 1
   else
     check_command helm
-    check_version
     init
   fi
 }

@@ -9,9 +9,5 @@ export readonly VERSION=${3:-$(basename "$PWD")}
 rm -rf charts
 mkdir charts
 
-repo_url="https://github.com/apecloud/helm-charts/releases/download"
-charts=( "csi-s3")
-for chart in "${charts[@]}"; do
-  helm fetch -d charts --untar "$repo_url"/"${chart}"-"${VERSION#v}"/"${chart}"-"${VERSION#v}".tgz
-  rm -rf charts/"${chart}"-"${VERSION#v}".tgz
-done
+helm repo add apecloud https://apecloud.github.io/helm-charts --force-update 1>/dev/null
+helm pull apecloud/csi-s3 --version="${VERSION#v}" -d charts --untar

@@ -9,14 +9,14 @@ export readonly VERSION=${3:-$(basename "$PWD")}
 rm -rf charts
 mkdir charts
 
-repo_url="https://github.com/apecloud/helm-charts/releases/download"
-charts=( "kubeblocks" "redis")
-for chart in "${charts[@]}"; do
-  chart_version=${VERSION#v}
-  if [[ "$chart" != "kubeblocks" ]]; then
-    chart_version=$(cat charts/kubeblocks/templates/addons/$chart-addon.yaml | (grep "\"version\"" || true) | awk '{print $2}'| sed 's/"//g')
-    rm -rf charts/kubeblocks
-  fi
-  helm fetch -d charts --untar "$repo_url"/"${chart}"-"${chart_version}"/"${chart}"-"${chart_version}".tgz
-  rm -rf charts/"${chart}"-"${chart_version}".tgz
-done
+# apecloud helm-charts GitHub releases no longer carry these charts;
+# pull from the official apecloud helm repository
+helm repo add apecloud https://apecloud.github.io/helm-charts --force-update 1>/dev/null
+helm pull apecloud/kubeblocks --version="${VERSION#v}" -d charts --untar
+addon_version=$(cat charts/kubeblocks/templates/addons/redis-addon.yaml | (grep "\"version\"" || true) | awk '{print $2}' | sed 's/"//g')
+rm -rf charts/kubeblocks
+if [ -n "$addon_version" ]; then
+  helm pull apecloud/redis --version="$addon_version" -d charts --untar || helm pull apecloud/redis -d charts --untar
+else
+  helm pull apecloud/redis -d charts --untar
+fi

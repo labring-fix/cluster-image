@@ -27,7 +27,7 @@ ensure_helm() {
 }
 
 download_chart() {
-    local HELM_REPO_URL="http://zotregistry.io/helm-charts"
+    local HELM_REPO_URL="https://zotregistry.dev/helm-charts"
     local HELM_REPO_NAME="zot"
     local HELM_CHART_NAME="zot"
     local APP_VERSION=${VERSION}

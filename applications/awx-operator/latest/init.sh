@@ -7,7 +7,7 @@ export readonly ARCH=${1:-amd64}
 export readonly NAME=${2:-$(basename "${PWD%/*}")}
 export readonly VERSION=${3:-$(basename "$PWD")}
 
-HELM_REPO_URL="https://ansible.github.io/awx-operator/"
+HELM_REPO_URL="https://ansible-community.github.io/awx-operator-helm/"
 HELM_REPO_NAME="awx-operator/awx-operator"
 
 # When submitting a PR, make sure it is configured as false.
@@ -91,7 +91,7 @@ download_chart() {
     main_file="https://raw.githubusercontent.com/ansible/awx-operator/${APP_VERSION}/roles/installer/defaults/main.yml"
     manager_auth_proxy_patch_file="https://raw.githubusercontent.com/ansible/awx-operator/${APP_VERSION}/config/default/manager_auth_proxy_patch.yaml"
 
-    DEFAULT_AWX_VERSION=$(docker run --entrypoint="" quay.io/ansible/awx-operator:${APP_VERSION} bash -c "env | grep DEFAULT_AWX_VERSION" | awk -F= '{print $2}')
+    DEFAULT_AWX_VERSION=$(curl -s https://api.github.com/repos/ansible/awx-operator/releases/tags/${APP_VERSION} | grep -oE "AWX \\[v[0-9.]+\\]" | head -n1 | grep -oE "[0-9]+\.[0-9]+\.[0-9]+")
     REDIS_VERSION=$(curl -s ${main_file} | grep 'redis_image_version' | awk '{print $2}')
     INIT_PROJECTS_CONTAINER_IMAGE=$(curl -s ${main_file} | grep 'init_projects_container_image' | awk '{print $2}')
     POSTGRES_IMAGE=$(curl -s ${main_file} | grep 'postgres_image:' | awk '{print $2}')

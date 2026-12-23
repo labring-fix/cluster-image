@@ -6,28 +6,12 @@ export readonly ARCH=${1:-amd64}
 export readonly NAME=${2:-$(basename "${PWD%/*}")}
 export readonly VERSION=${3:-$(basename "$PWD")}
 
-repo_url="https://openebs.github.io/dynamic-nfs-provisioner"
-repo_name="openebs-nfs/nfs-provisioner"
-chart_name="openebs-nfs"
-
-helm repo add ${chart_name} ${repo_url} --force-update
-
-function version_check(){
-  all_versions=$(helm search repo --versions --regexp "\v"${repo_name}"\v" | awk '{print $3}' | grep -v VERSION)
-
-  # Check if the provided version number exists in all versions
-  if ! echo "$all_versions" | grep -qw "${VERSION#v}"; then
-    echo "Error: The provided version ${VERSION} does not exist in Helm Chart Repo $repo_name. Available versions are:"
-    echo "$all_versions"
-    exit 1
-  fi
-}
-
 function init(){
+  # openebs.github.io/dynamic-nfs-provisioner is gone;
+  # take the chart tarball from the official GitHub release
   rm -rf charts && mkdir -p charts
-  chart_version=$(helm search repo --versions --regexp "\v"${repo_name}"\v" |grep ${VERSION#v} | awk '{print $2}' | sort -rn | head -n1)
-  helm pull ${repo_name} --version=${chart_version} -d charts --untar
+  helm fetch -d charts --untar https://github.com/openebs/dynamic-nfs-provisioner/releases/download/nfs-provisioner-${VERSION#v}/nfs-provisioner-${VERSION#v}.tgz
+  rm -rf charts/nfs-provisioner-${VERSION#v}.tgz
 }
 
-version_check
 init

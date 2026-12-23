@@ -19,11 +19,12 @@ fi
 
 mkdir charts
 
-repo_url="https://github.com/apecloud/helm-charts/releases/download"
+repo_url="https://apecloud.github.io/helm-charts"
 charts=("kubeblocks")
 for chart in "${charts[@]}"; do
   chart_version=${VERSION#v}
-  helm fetch -d charts --untar "$repo_url"/"${chart}"-"${chart_version}"/"${chart}"-"${chart_version}".tgz
+  helm repo add apecloud "$repo_url" --force-update 1>/dev/null
+  helm pull apecloud/"${chart}" --version="${chart_version}" -d charts --untar
   if [[ "$chart" == "kubeblocks" && "$VERSION" != "v0.5."* && "$VERSION" != "v0.6."*  && "$VERSION" != "v0.7."*  ]]; then
     kubeblocks_crds_file="kubeblocks_crds.yaml"
     wget https://github.com/apecloud/kubeblocks/releases/download/${VERSION}/${kubeblocks_crds_file} -O ${kubeblocks_crds_file}

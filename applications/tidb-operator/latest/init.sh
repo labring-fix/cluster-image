@@ -25,22 +25,11 @@ ensure_helm() {
 }
 
 download_chart() {
-    local HELM_REPO_URL="https://charts.pingcap.org/"
-    local HELM_REPO_NAME="pingcap"
-    local HELM_CHART_NAME="tidb-operator"
-    local APP_VERSION=${VERSION}
-
-    helm repo add "${HELM_REPO_NAME}" "${HELM_REPO_URL}" --force-update 1>/dev/null
-
-    ALL_VERSIONS=$(helm search repo --versions --regexp "\v"${HELM_REPO_NAME}/${HELM_CHART_NAME}"\v" | awk '{print $3}' | grep -v VERSION)
-    if ! echo "${ALL_VERSIONS}" | grep -qw "${APP_VERSION}"; then
-        echo "Error: Exit, the provided version ${VERSION} does not exist in helm repo"
-        exit 1
-    fi
-
-    # Find CHART VERSION through APP VERSION
-    HELM_CHART_VERSION=$(helm search repo --versions --regexp "\v"${HELM_REPO_NAME}/${HELM_CHART_NAME}"\v" | grep "${APP_VERSION}" | awk '{print $2}' | sort -rn | head -n1)
-    helm pull "${HELM_REPO_NAME}"/"${HELM_CHART_NAME}" --version="${HELM_CHART_VERSION}" -d charts --untar
+    # charts.pingcap.org is unreachable; take the chart from the
+    # official release source tarball
+    wget -qO- https://github.com/pingcap/tidb-operator/archive/refs/tags/${VERSION}.tar.gz | tar -zx tidb-operator-${VERSION#v}/charts/tidb-operator
+    mv tidb-operator-${VERSION#v}/charts/tidb-operator charts/tidb-operator
+    rm -rf tidb-operator-${VERSION#v}
 }
 
 download_manifests() {
