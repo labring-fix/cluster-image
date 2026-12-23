@@ -1,0 +1,4 @@
+FROM scratch
+COPY charts charts
+COPY registry registry
+CMD ["helm upgrade -i k8tz charts/k8tz --set timezone=Asia/Shanghai"]

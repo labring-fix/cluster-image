@@ -1,0 +1,4 @@
+FROM scratch
+COPY charts charts
+COPY registry registry
+CMD ["helm upgrade -i flink-kubernetes-operator charts/flink-kubernetes-operator -n flink --create-namespace"]
