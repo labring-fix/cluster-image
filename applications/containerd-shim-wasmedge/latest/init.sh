@@ -16,7 +16,7 @@ amd64)
 esac
 
 mkdir -p "$NAME/bin"
-wget -qO- "https://github.com/containerd/runwasi/releases/download/$NAME/$VERSION/$NAME-$ARCH.tar.gz" | tar -C "$NAME/bin" -xzv
+wget -qO- "https://github.com/containerd/runwasi/releases/download/$NAME/$VERSION/$NAME-$ARCH-linux-musl.tar.gz" | tar -C "$NAME/bin" -xzv
 
 cat <<EOF >>"Kubefile"
 FROM scratch

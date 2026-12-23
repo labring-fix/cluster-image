@@ -24,7 +24,7 @@ rm -rf ${VERSION#v}.tar.gz
 
 mkdir -p images/shim/
 cat >images/shim/logging-operator-images.txt<<EOF
-ghcr.io/kube-logging/fluentd:${DefaultFluentdImageTag}
+ghcr.io/kube-logging/fluentd:v1.17-5.0-full-build.199
 docker.io/fluent/fluent-bit:${DefaultFluentbitImageTag}
 ghcr.io/kube-logging/config-reloader:${DefaultFluentdConfigReloaderImageTag}
 ghcr.io/axoflow/axosyslog:$syslogngImageTag

@@ -33,7 +33,7 @@ download_chart() {
             branch_exists=$(curl -s "https://api.github.com/repos/$USERNAME/$REPOSITORY/branches" | jq -e --arg branch "$VERSION" '.[] | select(.name==$branch)')
             if [ ! -z "$branch_exists" ]; then
                 echo "The $VERSION branch exists. Downloading the $VERSION branch..."
-                wget -qO- "https://github.com/$USERNAME/$REPOSITORY/archive/$VERSION.tar.gz" | tar -zx gitness-${VERSION#v}/charts --strip=1
+                wget -qO- "https://github.com/$USERNAME/$REPOSITORY/archive/$VERSION.tar.gz" | tar -zx harness-${VERSION#v}/charts --strip=1
             else
                 echo "Main branches not exist."
                 exit 1
@@ -45,7 +45,7 @@ download_chart() {
             if [ "$LATEST_VERSION" != "null" ]; then
                 echo "Latest VERSION is $LATEST_VERSION"
                 echo "Downloading the latest release..."
-                wget -qO- "https://github.com/$USERNAME/$REPOSITORY/archive/$LATEST_VERSION.tar.gz" | tar -zx gitness-${VERSION#v}/charts --strip=1
+                wget -qO- "https://github.com/$USERNAME/$REPOSITORY/archive/$LATEST_VERSION.tar.gz" | tar -zx harness-${VERSION#v}/charts --strip=1
             else
                 echo "Failed to get the latest release VERSION."
                 exit 1
@@ -55,7 +55,7 @@ download_chart() {
             echo "Checking if VERSION $VERSION exists..."
             if curl -s "https://api.github.com/repos/$USERNAME/$REPOSITORY/releases/tags/$VERSION" | jq -re '.tag_name' &> /dev/null; then
                 echo "VERSION $VERSION exists. Downloading VERSION $VERSION..."
-                wget -qO- "https://github.com/$USERNAME/$REPOSITORY/archive/$VERSION.tar.gz" | tar -zx gitness-${VERSION#v}/charts --strip=1
+                wget -qO- "https://github.com/$USERNAME/$REPOSITORY/archive/$VERSION.tar.gz" | tar -zx harness-${VERSION#v}/charts --strip=1
             else
                 echo "The specified VERSION does not exist."
                 exit 1

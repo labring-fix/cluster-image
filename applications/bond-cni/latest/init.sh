@@ -14,7 +14,7 @@ else
 fi
 
 cd bond-cni
-GOARCH=${ARCH} make build-bin
+GO111MODULE=off GOARCH=${ARCH} ./build.sh
 cd -
 mkdir opt
 cp -f bond-cni/bin/bond opt/
