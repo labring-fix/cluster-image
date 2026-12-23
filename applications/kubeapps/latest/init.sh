@@ -6,14 +6,15 @@ export readonly ARCH=${1:-amd64}
 export readonly NAME=${2:-$(basename "${PWD%/*}")}
 export readonly VERSION=${3:-$(basename "$PWD")}
 
-helm repo add bitnami https://charts.bitnami.com/bitnami
-# Get the chart version from the app version
-chart_version=`helm search repo --versions --regexp '\vbitnami/kubeapps\v' |grep ${VERSION#v} | awk '{print $2}' | sort -rn | head -n1`
-helm pull bitnami/kubeapps --version=${chart_version} -d charts/ --untar
-# bitnami images removed from Docker Hub; use official bitnamilegacy archive
+# bitnami kubeapps images removed; use official vmware-tanzu chart (kubeapps/* images)
+rm -rf charts kubeapps-${VERSION#v}
+mkdir -p charts
+wget -qO- https://github.com/vmware-tanzu/kubeapps/archive/refs/tags/v${VERSION#v}.tar.gz | tar -xz
+cp -r kubeapps-${VERSION#v}/chart/kubeapps charts/
+rm -rf kubeapps-${VERSION#v}
 find charts -name values.yaml -exec sed -i 's#repository: bitnami/#repository: bitnamilegacy/#g; s#repository: docker.io/bitnami/#repository: bitnamilegacy/#g' {} +
-cat >charts/kubeapps.values.yaml<<EOF
+cat >charts/kubeapps.values.yaml<<EOF2
 global:
   security:
     allowInsecureImages: true
-EOF
+EOF2
