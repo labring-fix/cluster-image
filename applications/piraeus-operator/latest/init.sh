@@ -9,7 +9,7 @@ export readonly VERSION=${3:-$(basename "$PWD")}
 # kubectl-linstor plugin, latest release
 rm -rf opt && mkdir -p opt
 linstor_version=$(curl -sL "https://api.github.com/repos/piraeusdatastore/kubectl-linstor/releases/latest" | grep '"tag_name"' | awk -F'"' '{print $4}')
-wget -qO- "https://github.com/piraeusdatastore/kubectl-linstor/releases/download/${linstor_version}/kubectl-linstor-${linstor_version}-linux-${ARCH}.tar.gz" | tar -zx kubectl-linstor
+wget -qO- "https://github.com/piraeusdatastore/kubectl-linstor/releases/download/${linstor_version}/kubectl-linstor_${linstor_version}_linux_${ARCH}.tar.gz" | tar -zx kubectl-linstor
 mv kubectl-linstor opt/
 
 # operator chart from the release tag tarball
