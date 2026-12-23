@@ -19,6 +19,8 @@ function init(){
   rm -rf charts && mkdir -p charts
   wget -qO- https://github.com/banzaicloud/koperator/archive/refs/tags/${VERSION}.tar.gz | tar -zx koperator-${VERSION#v}/charts/kafka-operator
   mv koperator-${VERSION#v}/charts/kafka-operator charts/kafka-operator
+  # kube-rbac-proxy moved from gcr.io/kubebuilder (tags gone) to quay.io/brancz
+  grep -rl "gcr.io/kubebuilder/kube-rbac-proxy" charts/kafka-operator | xargs -r sed -i 's#gcr.io/kubebuilder/kube-rbac-proxy#quay.io/brancz/kube-rbac-proxy#g; s#v0.13.0#v0.18.0#g' 
   rm -rf koperator-${VERSION#v}
   echo "init success, next run sealos build"
 

@@ -104,7 +104,7 @@ quay.io/ansible/awx-ee:${DEFAULT_AWX_VERSION}
 docker.io/redis:${REDIS_VERSION}
 ${INIT_PROJECTS_CONTAINER_IMAGE}
 ${POSTGRES_IMAGE}:${POSTGRES_IMAGE_VERSION}
-${KUBE_RBAC_PROXY_VERSION}
+quay.io/brancz/kube-rbac-proxy:v0.18.0
 quay.io/ansible/awx-operator:${APP_VERSION}
 EOF
 }
