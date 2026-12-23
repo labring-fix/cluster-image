@@ -42,7 +42,7 @@ download_chart() {
     cat >charts/kargo.values.yaml<<EOF
 api:
   adminAccount:
-    password: admin
+    passwordHash: $2a$10$abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ012
     tokenSigningKey: iwishtowashmyirishwristwatch
 EOF
 }

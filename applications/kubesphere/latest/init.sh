@@ -10,7 +10,7 @@ export readonly VERSION=${3:-$(basename "$PWD")}
 # ks-installer repo removed upstream; KubeSphere 4.x ships ks-core helm chart
 rm -rf charts/
 mkdir -p charts/
-helm pull https://charts.kubesphere.io/main/ks-core-${VERSION#v}.tgz -d charts/ --untar
+wget -qO- https://charts.kubesphere.io/main/ks-core-${VERSION#v}.tgz | tar -xz -C charts/
 
 cat <<EOF2 >"Kubefile"
 FROM scratch

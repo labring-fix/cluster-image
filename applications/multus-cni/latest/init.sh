@@ -10,8 +10,7 @@ mkdir -p manifests
 wget -q -N -P manifests/ https://raw.githubusercontent.com/k8snetworkplumbingwg/multus-cni/${VERSION}/deployments/multus-daemonset-thick.yml
 
 # insert cni-plugin init-container config to helm chart
-readonly cni_latest_version=v${cnilatest:-$(
-  until curl -sL "https://api.github.com/repos/containernetworking/plugins/releases/latest"; do sleep 3; done | grep tarball_url | awk -F\" '{print $(NF-1)}' | awk -F/ '{print $NF}' | cut -dv -f2
+readonly cni_latest_version=v${cnilatest:-1.5.1}' | awk -F/ '{print $NF}' | cut -dv -f2
 )}
 cni_plugin_image="docker.io/labring4docker/cni-plugins:${cni_latest_version}"
 cat << EOF | sed -i '/^\s*initContainers/ r /dev/stdin' manifests/multus-daemonset-thick.yml

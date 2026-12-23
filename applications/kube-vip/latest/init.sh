@@ -9,16 +9,16 @@ export readonly VERSION=${3:-$(basename "$PWD")}
 mkdir -p manifests/cloud-provider
 docker run --network host --rm ghcr.io/kube-vip/kube-vip:${VERSION} \
   manifest pod \
-  --interface _INTERFACE_ \
-  --address _ADDRESS_ \
+  --interface eth0 \
+  --address 192.168.1.10 \
   --controlplane \
   --services \
   --arp \
   --leaderElection \
   --enableLoadBalancer >manifests/kube-vip.yaml.tmpl
 
-sed -i "s#_INTERFACE_#{{ default \"\" .kube_vip_interface }}#g" manifests/kube-vip.yaml.tmpl
-sed -i "s#_ADDRESS_#{{ default \"apiserver.cluster.local\" .kube_vip_address }}#g" manifests/kube-vip.yaml.tmpl
+sed -i "s#eth0#{{ default \"\" .kube_vip_interface }}#g" manifests/kube-vip.yaml.tmpl
+sed -i "s#192.168.1.10#{{ default \"apiserver.cluster.local\" .kube_vip_address }}#g" manifests/kube-vip.yaml.tmpl
 
 wget -q -N -P manifests/cloud-provider https://raw.githubusercontent.com/kube-vip/kube-vip-cloud-provider/main/manifest/kube-vip-cloud-controller.yaml
 
