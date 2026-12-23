@@ -1,4 +1,4 @@
 eipwork/kuboard-agent:v3
 questdb/questdb:7.3.10
-quay.io/k8scsi/snapshot-controller:v3.0.2
+registry.k8s.io/sig-storage/snapshot-controller:v8.2.0
 swr.cn-east-2.myhuaweicloud.com/kuboard/kuboard-pv-browser:v3.0.1
