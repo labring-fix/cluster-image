@@ -76,7 +76,7 @@ download_spinnaker_images() {
     cat ${sinnaker_deployment} | grep image: | awk -F"image: " '{print "docker.io/"$2}' >> ${IMAGES_DIR}/spinnaker_images.txt
     echo "docker.io/bitnamilegacy/redis-cluster:8.2.1-debian-12-r0" >> ${IMAGES_DIR}/spinnaker_images.txt
     cat ${minio_deployment} |grep image: | awk -F"image: " '{print "docker.io/"$2}' >> ${IMAGES_DIR}/spinnaker_images.txt
-    sed -i -e '/monitoring-third-party/d' -e '/monitoring-daemon/d' -e 's#docker.io/minio/minio:.*#docker.io/bitnamilegacy/minio:2025.7.23-debian-12-r2#' ${IMAGES_DIR}/spinnaker_images.txt
+    sed -i -e '/:$/d' -e '/monitoring-third-party/d' -e '/monitoring-daemon/d' -e 's#docker.io/minio/minio:.*#docker.io/bitnamilegacy/minio:2025.7.23-debian-12-r2#' ${IMAGES_DIR}/spinnaker_images.txt
     sed -i "s|version:.*|version: ${latestSpinnaker}|g" ${MANIFESTS_DIR}/spinnakerService.yaml.tmpl
 }
 
