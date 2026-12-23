@@ -12,6 +12,9 @@ helm repo add mysql-operator https://mysql.github.io/mysql-operator/ --force-upd
 rm -rf charts && mkdir -p charts
 helm pull mysql-operator/mysql-operator --version "${chart_version}" -d charts/ --untar
 helm pull mysql-operator/mysql-innodbcluster --version "${chart_version}" -d charts/ --untar
+# with useSelfSigned=false the chart does a lookup for a TLS secret and
+# fails sealos' dry-run templating; self-signed is the intended default here
+sed -i 's/useSelfSigned: false/useSelfSigned: true/' charts/mysql-innodbcluster/values.yaml
 
 # server/router images are created by the operator from the cluster CR
 mkdir -p images/shim
