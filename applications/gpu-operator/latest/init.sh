@@ -38,7 +38,7 @@ sed -i 's/"//g' images_list.txt
 cat images_list.txt
 
 mkdir -p "images/shim"
-sort -u images_list.txt > images/shim/gpuImageList
+sort -u images_list.txt | grep -v 'gdrdrv' > images/shim/gpuImageList
 cat <<EOF >"Kubefile"
 FROM scratch
 ENV TOOLKIT_VERSION=false

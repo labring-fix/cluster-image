@@ -13,5 +13,5 @@ mkdir -p images/shim/
 
 helm template xx charts/zadig | grep -E 'image: ' | awk '{print $2}' | tr -d '"' | grep -E '[/:]' | sort -u > images/shim/images1
 helm template xx charts/zadig | grep -E 'image: ' | awk '{print $2}' | tr -d '"' | grep -E '[/:]' | sort -u > images/shim/images2
-helm template xx charts/zadig | grep IMAGE | awk '{print $2}' | grep -v BuildOS | grep -v IMAGE |  tr -d '"' | grep -v "^$" > images/shim/images3
+helm template xx charts/zadig | grep -E 'IMAGE: ' | awk '{print $2}' | tr -d '"' | grep -E '[/:]' | grep -v '^image:' | sort -u > images/shim/images3
 echo "koderover.tencentcloudcr.com/koderover-public/build-base:focal" >  images/shim/images4
