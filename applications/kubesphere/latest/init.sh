@@ -16,7 +16,22 @@ sed -i '/must be installed in/d' charts/ks-core/templates/kubesphere-config.yaml
 rm -rf kubesphere-${VERSION#v}
 cat >charts/ks-core.values.yaml<<EOF3
 global:
-  imageRegistry: swr.cn-southwest-2.myhuaweicloud.com
+  imageRegistry: docker.io
+apiserver:
+  image:
+    repository: openksc/ks-apiserver
+console:
+  image:
+    repository: openksc/ks-console
+controller:
+  image:
+    repository: openksc/ks-controller-manager
+kubectl:
+  image:
+    repository: openksc/kubectl
+ksExtensionRepository:
+  image:
+    repository: openksc/ks-extensions-museum
 EOF3
 
 cat <<EOF2 >"Kubefile"
