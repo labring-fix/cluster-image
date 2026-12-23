@@ -29,7 +29,7 @@ spec:
               mountPath: /yq-volume
       containers:
         - name: halyard
-          image: us-docker.pkg.dev/spinnaker-community/docker/halyard:stable
+          image: ghcr.io/spinnaker/halyard:main-latest
           workingDir: /home/spinnaker
           imagePullPolicy: IfNotPresent
           env:
