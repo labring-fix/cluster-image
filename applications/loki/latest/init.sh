@@ -31,6 +31,13 @@ loki:
         index:
           prefix: loki_index_
           period: 24h
+deploymentMode: SingleBinary
+backend:
+  replicas: 0
+read:
+  replicas: 0
+write:
+  replicas: 0
 singleBinary:
   replicas: 1
 EOF

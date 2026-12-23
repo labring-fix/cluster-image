@@ -102,7 +102,7 @@ main() {
         download_triggers_files
         download_chains_files
         download_dashboard_files
-        sed -i -e '/:latest$/d' -e '/\*/d' images/shim/images.txt
+        sed -i -e '/:latest$/d' -e '/\*/d' -e '/catalog\/upstream\//d' images/shim/images.txt
     fi
 }
 

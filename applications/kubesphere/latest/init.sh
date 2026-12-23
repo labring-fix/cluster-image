@@ -12,6 +12,7 @@ rm -rf charts kubesphere-${VERSION#v}
 mkdir -p charts
 wget -qO- https://github.com/kubesphere/kubesphere/archive/refs/tags/v${VERSION#v}.tar.gz | tar -xz
 cp -r kubesphere-${VERSION#v}/config/ks-core charts/
+sed -i '/must be installed in/d' charts/ks-core/templates/kubesphere-config.yaml || true
 rm -rf kubesphere-${VERSION#v}
 
 cat <<EOF2 >"Kubefile"
