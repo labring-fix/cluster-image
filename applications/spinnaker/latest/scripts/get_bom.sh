@@ -27,7 +27,7 @@ generate_spinnaker_boms() {
 
 generate_spinnaker_images() {
     export spinnaker_version=${VERSION}
-    export halyard_image="ghcr.io/spinnaker/halyard:stable"
+    export halyard_image="ghcr.io/spinnaker/halyard:main-latest"
     export spinnaker_dockerRegistry="ghcr.io/spinnaker/"
     export dockerhub_dockerRegistry="docker.io/library/"
 

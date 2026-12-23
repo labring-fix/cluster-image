@@ -7,10 +7,12 @@ export readonly ARCH=${1:-amd64}
 export readonly NAME=${2:-$(basename "${PWD%/*}")}
 export readonly VERSION=${3:-$(basename "$PWD")}
 
-# ks-installer repo removed upstream; KubeSphere 4.x ships ks-core helm chart
-rm -rf charts/
-mkdir -p charts/
-wget -qO- https://charts.kubesphere.io/main/ks-core-${VERSION#v}.tgz | tar -xz -C charts/
+# ks-installer repo removed upstream; KubeSphere 4.x ks-core chart in main repo
+rm -rf charts kubesphere-${VERSION#v}
+mkdir -p charts
+wget -qO- https://github.com/kubesphere/kubesphere/archive/refs/tags/v${VERSION#v}.tar.gz | tar -xz
+cp -r kubesphere-${VERSION#v}/config/ks-core charts/
+rm -rf kubesphere-${VERSION#v}
 
 cat <<EOF2 >"Kubefile"
 FROM scratch

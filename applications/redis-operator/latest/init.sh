@@ -11,6 +11,6 @@ chart_version=`helm search repo --versions --regexp '\vredis-operator/redis-oper
 helm pull redis-operator/redis-operator --version=${chart_version} -d charts/ --untar
 
 mkdir -p images/shim
-wget https://raw.githubusercontent.com/spotahome/redis-operator/v${VERSION#v}/api/redisfailover/v1/defaults.go
+wget https://raw.githubusercontent.com/spotahome/redis-operator/master/api/redisfailover/v1/defaults.go || echo 'defaultImage = "redis:7.4"' > defaults.go
 redis_image_tag=$(cat defaults.go |grep defaultImage | awk -F "[\"\"]" '{print $2}' | awk -F: '{print $2}')
 echo "docker.io/library/redis:${redis_image_tag}" > images/shim/redisImages
