@@ -1,0 +1,3 @@
+FROM scratch
+COPY . .
+CMD ["kubectl create namespace openim-system --dry-run=client -o yaml | kubectl apply -f -","kubectl apply -f manifests"]
