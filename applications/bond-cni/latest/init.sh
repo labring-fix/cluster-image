@@ -13,8 +13,6 @@ else
   git clone https://github.com/k8snetworkplumbingwg/bond-cni.git -b "${VERSION}" --depth=1
 fi
 
-cd bond-cni
-GO111MODULE=off GOARCH=${ARCH} ./build.sh
-cd -
-mkdir opt
-cp -f bond-cni/bin/bond opt/
+mkdir -p bond-cni/gopath/src/github.com/Intel-Corp opt
+ln -sfn $PWD/bond-cni bond-cni/gopath/src/github.com/Intel-Corp/bond-cni
+GO111MODULE=off GOPATH=$PWD/bond-cni/gopath GOARCH=${ARCH} go build -o opt/bond github.com/Intel-Corp/bond-cni/bond

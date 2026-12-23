@@ -52,14 +52,7 @@ download_chart() {
             fi
             ;;
         *)
-            echo "Checking if VERSION $VERSION exists..."
-            if curl -s "https://api.github.com/repos/$USERNAME/$REPOSITORY/releases/tags/$VERSION" | jq -re '.tag_name' &> /dev/null; then
-                echo "VERSION $VERSION exists. Downloading VERSION $VERSION..."
-                wget -qO- "https://github.com/$USERNAME/$REPOSITORY/archive/$VERSION.tar.gz" | tar -zx harness-${VERSION#v}/charts --strip=1
-            else
-                echo "The specified VERSION does not exist."
-                exit 1
-            fi
+            wget -qO- "https://github.com/$USERNAME/$REPOSITORY/archive/$VERSION.tar.gz" | tar -zx harness-${VERSION#v}/charts --strip=1
             ;;
     esac
 }

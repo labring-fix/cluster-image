@@ -12,6 +12,7 @@ mkdir -p charts
 wget -qO- https://github.com/vmware-tanzu/kubeapps/archive/refs/tags/v${VERSION#v}.tar.gz | tar -xz
 cp -r kubeapps-${VERSION#v}/chart/kubeapps charts/
 rm -rf kubeapps-${VERSION#v}
+helm dependency build charts/kubeapps || true
 find charts -name values.yaml -exec sed -i 's#repository: bitnami/#repository: bitnamilegacy/#g; s#repository: docker.io/bitnami/#repository: bitnamilegacy/#g' {} +
 cat >charts/kubeapps.values.yaml<<EOF2
 global:

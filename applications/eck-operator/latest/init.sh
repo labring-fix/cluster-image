@@ -16,7 +16,7 @@ kubectl kustomize manifests/ >manifests/filebeat_no_autodiscover.yaml
 rm -rf manifests/filebeat_no_autodiscover_tmp.yaml
 
 mkdir -p images/shim
-components_version=$(helm show values ./cloud-on-k8s-${VERSION}/deploy/eck-beats --jsonpath {.version})
+components_version=$(helm show values ./cloud-on-k8s-${VERSION}/deploy/eck-stack --jsonpath {.version})
 cat <<EOF> images/shim/eckImages
 docker.elastic.co/elasticsearch/elasticsearch:${components_version}
 docker.elastic.co/beats/filebeat:${components_version}

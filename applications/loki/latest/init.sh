@@ -15,7 +15,24 @@ helm pull grafana/loki --version=${chart_version} -d charts/ --untar
 # parse minio image
 cat >charts/loki.values.yaml<<EOF
 minio:
-  enabled: true
+  enabled: false
+loki:
+  auth_enabled: false
+  commonConfig:
+    replication_factor: 1
+  storage:
+    type: filesystem
+  schemaConfig:
+    configs:
+      - from: "2024-04-01"
+        store: tsdb
+        object_store: filesystem
+        schema: v13
+        index:
+          prefix: loki_index_
+          period: 24h
+singleBinary:
+  replicas: 1
 EOF
 
 # parse prometheus-config-reloader image
