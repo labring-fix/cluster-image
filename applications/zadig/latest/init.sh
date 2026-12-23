@@ -14,3 +14,9 @@ mkdir -p images/shim/
 helm template xx charts/zadig | grep -E 'image: ' | awk '{print $2}' | tr -d '"' | grep -E '[/:]' | sort -u > images/shim/images1
 helm template xx charts/zadig | grep -E 'image: ' | awk '{print $2}' | tr -d '"' | grep -E '[/:]' | sort -u > images/shim/images2
 echo "koderover.tencentcloudcr.com/koderover-public/build-base:focal" >  images/shim/images4
+
+mkdir -p opt
+mv charts/zadig opt/zadig
+rmdir charts 2>/dev/null || true
+sed -i 's#COPY charts charts#COPY opt opt#' Kubefile
+sed -i 's#charts/zadig#opt/zadig#' install.sh

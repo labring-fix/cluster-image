@@ -14,6 +14,10 @@ wget -qO- https://github.com/kubesphere/kubesphere/archive/refs/tags/v${VERSION#
 cp -r kubesphere-${VERSION#v}/config/ks-core charts/
 sed -i '/must be installed in/d' charts/ks-core/templates/kubesphere-config.yaml || true
 rm -rf kubesphere-${VERSION#v}
+cat >charts/ks-core.values.yaml<<EOF3
+global:
+  imageRegistry: swr.cn-southwest-2.myhuaweicloud.com/ks
+EOF3
 
 cat <<EOF2 >"Kubefile"
 FROM scratch
