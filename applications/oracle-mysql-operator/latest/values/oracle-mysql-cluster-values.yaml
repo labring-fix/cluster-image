@@ -12,7 +12,7 @@ credentials:
     host: "%"
 
 tls:
-  useSelfSigned: true
+  useSelfSigned: false
 #  caSecretName:
 #  serverCertAndPKsecretName:
 #  routerCertAndPKsecretName:

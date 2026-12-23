@@ -12,3 +12,5 @@ cp open-im-server-*/deployments/deploy/*.yml manifests/
 rm -rf open-im-server-*
 sed -i "s#\(image: openim/[^:]*\):v[0-9.]*#\1:${VERSION}#g" manifests/*.yml
 sed -i 's#namespace: default#namespace: openim-system#g' manifests/*.yml
+# minio/minio was removed from Docker Hub; pgsty/silo is the drop-in fork
+sed -i 's#image: minio/minio:.*#image: pgsty/silo:RELEASE.2026-12-16T00-00-00Z#' manifests/*.yml
