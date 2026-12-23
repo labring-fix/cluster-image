@@ -1,0 +1,5 @@
+FROM scratch
+COPY opt opt
+COPY images images
+COPY registry registry
+CMD ["cp opt/velero /usr/local/bin/","velero install --plugins velero/velero-plugin-for-aws:v1.14.5 --namespace velero --default-volumes-to-fs-backup --use-volume-snapshots=false --no-default-backup-location --no-secret"]
