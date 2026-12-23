@@ -46,7 +46,7 @@ download_chart() {
 
 download_images() {
     # https://www.rainbond.com/en/docs/installation/offline/
-    RELEASE_VERSION=${VERSION}-release
+    RELEASE_VERSION=v${VERSION#v}-release
     IMAGE_DOMAIN=${IMAGE_DOMAIN:-registry.cn-hangzhou.aliyuncs.com}
     IMAGE_NAMESPACE=${IMAGE_NAMESPACE:-goodrain}
     IMAGE_LIST="${IMAGE_DOMAIN}/${IMAGE_NAMESPACE}/kubernetes-dashboard:v2.6.1

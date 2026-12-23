@@ -37,6 +37,11 @@ function init(){
   helm pull ${repo_name} --version=${chart_version} -d charts --untar
   # bitnami images removed from Docker Hub; use official bitnamilegacy archive
   find charts -name values.yaml -exec sed -i 's#repository: bitnami/#repository: bitnamilegacy/#g; s#repository: docker.io/bitnami/#repository: bitnamilegacy/#g' {} +
+  cat >charts/fluentd.values.yaml<<EOF
+global:
+  security:
+    allowInsecureImages: true
+EOF
   if [ $? -eq 0 ]; then
     echo "init success, next run sealos build"
   fi
