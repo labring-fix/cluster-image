@@ -8,8 +8,8 @@ export readonly ARCH=${1:-amd64}
 export readonly NAME=${2:-$(basename "${PWD%/*}")}
 export readonly VERSION=${3:-$(basename "$PWD")}
 
-IMAGE_MC="minio/mc:$(wget -qO- "https://api.github.com/repos/minio/mc/releases/latest" | grep tag_name | awk -F\" '{print $(NF-1)}' || latest)"
-IMAGE_MINIO="minio/minio:$(wget -qO- "https://api.github.com/repos/minio/minio/releases/latest" | grep tag_name | awk -F\" '{print $(NF-1)}' || latest)"
+IMAGE_MC="pgsty/silo:RELEASE.2026-09-03T13-18-01Z"
+IMAGE_MINIO="bitnamilegacy/minio:2025.7.23-debian-12-r2"
 
 mkdir -p "opt/$NAME"
 if [ -s install.sh ]; then
@@ -35,7 +35,7 @@ pushd images/shim && {
     {
       /tmp/kubectl-minio init -o
     } | grep -E "image: .+:.+" | awk '{print $NF}'
-  } | sort | uniq >>"${NAME}Images"
+  } | sed -e 's#quay.io/minio/minio:.*#bitnamilegacy/minio:2025.7.23-debian-12-r2#' -e 's#quay.io/minio/mc:.*#pgsty/silo:RELEASE.2026-09-03T13-18-01Z#' -e 's#docker.io/minio/minio:.*#bitnamilegacy/minio:2025.7.23-debian-12-r2#' -e 's#docker.io/minio/mc:.*#pgsty/silo:RELEASE.2026-09-03T13-18-01Z#' | sort | uniq >>"${NAME}Images"
 }
 popd
 

@@ -18,7 +18,7 @@ chmod a+x opt/nerdctl
 
 # download buildkit
 buildkit_version=$(curl -s https://api.github.com/repos/moby/buildkit/releases/latest | grep '"tag_name"' | sed -E 's/.*"([^"]+)".*/\1/')
-wget -qO- https://github.com/moby/buildkit/releases/download/${buildkit_version}/buildkit-${buildkit_version}.linux-amd64.tar.gz |
+wget -qO- https://github.com/moby/buildkit/releases/download/${buildkit_version}/buildkit-${buildkit_version}.linux-${ARCH}.tar.gz |
   tar -zx  -C opt/ --strip=1
 [ ! -d etc ] && mkdir etc
 wget -N -qP etc/ https://raw.githubusercontent.com/moby/buildkit/${buildkit_version}/examples/systemd/system/buildkit.service

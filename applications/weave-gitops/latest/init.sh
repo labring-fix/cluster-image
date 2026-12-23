@@ -10,7 +10,8 @@ export readonly VERSION=${3:-$(basename "$PWD")}
 
 rm -rf opt/ *.tar.gz
 mkdir -p opt/
-curl -sL "https://github.com/weaveworks/weave-gitops/releases/download/v${VERSION}/gitops-linux-x86_64.tar.gz" | tar xz -C opt/ gitops
+case "$ARCH" in arm64) asset_arch=arm64;; *) asset_arch=x86_64;; esac
+curl -sL "https://github.com/weaveworks/weave-gitops/releases/download/v${VERSION}/gitops-Linux-${asset_arch}.tar.gz" | tar xz -C opt/ gitops
 curl -sL "https://github.com/weaveworks/weave-gitops/archive/refs/tags/v${VERSION}.tar.gz" | tar -xz weave-gitops-${VERSION}/charts/ --strip=1
 
 cat <<'EOF' >"Kubefile"
