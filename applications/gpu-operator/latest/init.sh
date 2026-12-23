@@ -13,6 +13,16 @@ helm repo add nvidia https://helm.ngc.nvidia.com/nvidia
 chart_version=`helm search repo --versions --regexp '\vnvidia/gpu-operator\v' |grep ${VERSION#v} | awk '{print $2}' | sort -rn | head -n1`
 helm pull nvidia/gpu-operator --version=${chart_version} -d charts/ --untar
 mv charts/gpu-operator .
+rm -rf gpu-operator/charts
+python3 - <<'PYEOF'
+import re
+p='gpu-operator/Chart.yaml'; s=open(p).read()
+s=re.sub(r"dependencies:
+(?:- .*
+(?:  .*
+)*)+", "", s)
+open(p,'w').write(s)
+PYEOF
 mkdir -p "manifests"
 helm template gpu-operator gpu-operator  --values gpu-operator/values.yaml  --set driver.enabled=false  --debug > manifests/gpu-operator.yaml
 

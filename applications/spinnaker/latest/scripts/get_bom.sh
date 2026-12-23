@@ -39,7 +39,7 @@ generate_spinnaker_images() {
     #yq -r '.dependencies | to_entries | .[] | env(dockerhub_dockerRegistry) + .key + ":" + .value.version' ${spinnaker_bom_file} >> ${images_list}
 
     echo docker.io/library/redis:6.2 >> ${images_list}
-    sed -i '/monitoring-third-party/d' ${images_list}
+    sed -i -e '/monitoring-third-party/d' -e '/monitoring-daemon/d' ${images_list}
     echo "${halyard_image}" >> ${images_list}
     echo "docker.io/mikefarah/yq:4.40.2" >> ${images_list}
 
