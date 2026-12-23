@@ -102,6 +102,7 @@ main() {
         download_triggers_files
         download_chains_files
         download_dashboard_files
+        sed -i '/:latest$/d' images/shim/images.txt
     fi
 }
 
