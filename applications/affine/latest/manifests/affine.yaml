@@ -73,7 +73,7 @@ spec:
         runAsNonRoot: false
       containers:
         - name: affine
-          image: ghcr.io/toeverything/affine:nightly-server-latest
+          image: ghcr.io/toeverything/affine:stable
           imagePullPolicy: IfNotPresent
           ports:
           - name: http

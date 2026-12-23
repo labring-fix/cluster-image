@@ -1,1 +1,1 @@
-docker.io/danielqsj/kafka-exporter:latest
+docker.io/danielqsj/kafka-exporter:v1.12.0

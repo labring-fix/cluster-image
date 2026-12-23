@@ -37,5 +37,5 @@ cat <<'EOF' >"Kubefile"
 FROM scratch
 COPY charts charts
 COPY registry registry
-CMD ["helm upgrade -i kuberay charts/reflector -n kuberay-operator --create-namespace $(HELM_OPTS)"]
+CMD ["helm upgrade -i kuberay charts/kuberay-operator -n kuberay-operator --create-namespace $(HELM_OPTS)"]
 EOF
