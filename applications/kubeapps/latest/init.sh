@@ -18,4 +18,8 @@ cat >charts/kubeapps.values.yaml<<EOF2
 global:
   security:
     allowInsecureImages: true
+postgresql:
+  image:
+    registry: docker.io
+    repository: bitnamilegacy/postgresql
 EOF2
