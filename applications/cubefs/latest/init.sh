@@ -21,6 +21,8 @@ sed -i \
   -e "s#csi_driver: cubefs/cfs-csi-driver:.*#csi_driver: cubefs/cfs-csi-driver:${VERSION}#" \
   -e "s#blobstore: cubefs/blobstore:.*#blobstore: cubefs/blobstore:v3.4.0#" \
   charts/cubefs/values.yaml
+# Upstream chart typo: .Value.master instead of .Values.master breaks rendering.
+sed -i 's/\.Value\./.Values./g' charts/cubefs/templates/*.yaml
 cat > charts/cubefs.values.yaml <<EOF
 metanode:
   metanode:
