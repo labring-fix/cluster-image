@@ -1,0 +1,3 @@
+FROM scratch
+COPY . .
+CMD ["kubectl apply -k config/namespace","kubectl apply --server-side -k config/default","kubectl apply -k examples/postgrescluster"]

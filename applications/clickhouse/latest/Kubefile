@@ -1,0 +1,5 @@
+FROM scratch
+COPY charts ./charts
+COPY manifests ./manifests
+COPY registry ./registry
+CMD ["helm upgrade -i clickhouse-operator charts/altinity-clickhouse-operator -n clickhouse-operator --create-namespace","kubectl apply -f manifests/cr.yaml"]

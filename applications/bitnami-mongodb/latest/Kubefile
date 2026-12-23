@@ -1,0 +1,12 @@
+FROM scratch
+
+ENV NAME=${NAME:-"mongodb"}
+ENV NAMESPACE=${NAMESPACE:-"mongodb"}
+ENV CHARTS="./charts/mongodb"
+ENV HELM_OPTS=${HELM_OPTS:-" \
+--set architecture=replicaset \
+"}
+
+COPY charts charts
+COPY registry registry
+CMD ["helm upgrade -i $(NAME) $(CHARTS) -n $(NAMESPACE) --create-namespace $(HELM_OPTS)"]

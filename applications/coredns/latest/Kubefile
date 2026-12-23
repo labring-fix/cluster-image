@@ -1,0 +1,5 @@
+FROM scratch
+COPY manifests ./manifests
+COPY images ./images
+COPY registry ./registry
+CMD ["chmod a+x manifests/coredns.sh","sh manifests/coredns.sh"]
