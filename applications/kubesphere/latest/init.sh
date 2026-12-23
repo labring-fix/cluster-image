@@ -32,6 +32,7 @@ kubectl:
 ksExtensionRepository:
   image:
     repository: openksc/ks-extensions-museum
+    tag: v1.1.4
 EOF3
 
 cat <<EOF2 >"Kubefile"
