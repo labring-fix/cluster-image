@@ -6,7 +6,7 @@ export readonly NAME=${2:-$(basename "${PWD%/*}")}
 export readonly VERSION=${3:-$(basename "$PWD")}
 
 VERSION=${VERSION#v}
-wget -qO- https://github.com/elastic/cloud-on-k8s/archive/refs/tags/${VERSION}.tar.gz | tar -xz
+wget -qO- https://github.com/elastic/cloud-on-k8s/archive/refs/tags/v${VERSION}.tar.gz | tar -xz
 
 mkdir charts
 cp -r cloud-on-k8s-${VERSION}/deploy/eck-operator/ charts
